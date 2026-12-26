@@ -37,6 +37,7 @@
       "DC": "DC",
       "NoAction": "No action",
       "NoCharacters": "No player has a character in this world yet.",
+      "OnlyGM": "Only the GM can ask for a check.",
       "Secret": "Secret",
       "ShowDC": "Show DC to players",
       "Submit": "Ask for the check",

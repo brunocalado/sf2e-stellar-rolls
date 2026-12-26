@@ -12,18 +12,14 @@ import { LightScreen } from "./light-screen.js";
 import { canRoll, openRequest, requestOf, requestTagged } from "./request.js";
 import { RequestWindow } from "./request-window.js";
 
-Hooks.on("getSceneControlButtons", controls => {
-  if (!game.user.isGM) return;
-  controls.tokens.tools.stellarRolls = {
-    name: "stellarRolls",
-    title: "SF2E_STELLAR_ROLLS.Request.Title",
-    icon: "fa-solid fa-dice-d20",
-    order: Object.keys(controls.tokens.tools).length,
-    button: true,
-    visible: true,
-    onChange: () => new RequestWindow().render({ force: true })
-  };
-});
+/** What a macro calls. A global, so that the macro stays one short line. */
+globalThis.Stellar = {
+  /** Opens the window where the GM asks for a check. */
+  request() {
+    if (!game.user.isGM) return void ui.notifications.warn("SF2E_STELLAR_ROLLS.Request.OnlyGM", { localize: true });
+    new RequestWindow().render({ force: true });
+  }
+};
 
 Hooks.once("ready", () => {
   const request = openRequest();
