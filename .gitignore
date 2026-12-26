@@ -1,0 +1,9 @@
+# Development files that stay on this machine
+plans/
+mockups/
+artifacts/
+.claude/settings.local.json
+.claudeignore
+.vscode/
+
+node_modules/
