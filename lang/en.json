@@ -14,6 +14,21 @@
       "RollFor": "Roll for this character",
       "Rolled": "Rolled in secret"
     },
+    "LightScreen": {
+      "Cancel": "Cancel",
+      "ClickRing": "Click the ring to roll",
+      "DoesNotStack": "Doesn't stack",
+      "Extra": "Extra bonus or penalty",
+      "ExtraName": "Extra {type} {size}",
+      "Modifiers": "Modifiers",
+      "OpenSystemWindow": "Open the system window",
+      "OtherModules": "From other modules",
+      "ReplacesDie": "Replaces the die",
+      "Roll": "Roll",
+      "RollTwice": "Roll twice",
+      "Situational": "Situational",
+      "WhoSees": "Who sees it"
+    },
     "Request": {
       "Action": "Action (optional)",
       "ActionHint": "Lets the system apply effects that only work with this action. Players can switch bonuses on by themselves either way.",

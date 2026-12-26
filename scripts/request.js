@@ -78,10 +78,13 @@ export function openRequest() {
   return game.messages.contents.findLast(m => requestOf(m)?.closed === false) ?? null;
 }
 
-/** The request a roll message answers, or null. */
-export function requestAnsweredBy(message) {
+/**
+ * The request that a roll with these options answers, or null.
+ * @param {Iterable<string>} [options]
+ */
+export function requestTagged(options) {
   const prefix = `${MODULE_ID}:request:`;
-  const tag = message.flags[SYSTEM_ID]?.context?.options?.find(o => o.startsWith(prefix));
+  const tag = Array.from(options ?? []).find(o => o.startsWith(prefix));
   return tag ? game.messages.get(tag.slice(prefix.length)) ?? null : null;
 }
 
