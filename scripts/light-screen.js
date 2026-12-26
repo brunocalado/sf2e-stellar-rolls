@@ -9,6 +9,7 @@
 import { MODULE_ID, TOOLKIT_ID } from "./constants.js";
 import { element } from "./helpers.js";
 import { requestOf } from "./request.js";
+import { cover, uncover } from "./screen-cover.js";
 
 /** Everything the system itself puts in its dialog. The rest came from another module. */
 const SYSTEM_PARTS = [
@@ -83,13 +84,7 @@ export class LightScreen {
     this.#root.setAttribute("aria-modal", "true");
     this.#root.setAttribute("aria-label", dialog.title);
     this.#root.append(this.#stage);
-    this.#root.addEventListener("keydown", event => {
-      if (event.key !== "Escape") return;
-      // Left to Foundry, Escape would close every window on the screen.
-      event.stopPropagation();
-      dialog.close();
-    });
-    document.body.append(this.#root);
+    cover(this.#root, () => dialog.close());
     window.addEventListener("resize", this.#fit);
     this.#fit();
   }
@@ -132,7 +127,7 @@ export class LightScreen {
   #destroy() {
     this.#observer.disconnect();
     window.removeEventListener("resize", this.#fit);
-    this.#root.remove();
+    uncover(this.#root);
   }
 
   /* ---------------------------------------- */
@@ -302,6 +297,6 @@ export class LightScreen {
     this.#observer.disconnect();
     this.#form.querySelector(".roll-mode-panel").before(...this.#adopted);
     this.#window.classList.remove(`${MODULE_ID}-hidden`);
-    this.#root.remove();
+    uncover(this.#root);
   }
 }

@@ -16,12 +16,15 @@
 /* The system's dialog while the light screen stands in for it. Not nested: the window is the system's. */
 .sf2e-stellar-rolls-hidden { display: none !important; }
 
+/* What was on the screen before the light covered it. */
+body:has(> .sf2e-stellar-rolls:is(.light-table, .light-screen)) > .sf2e-stellar-rolls-behind { z-index: calc(var(--z-index-window) - 1) !important; }
+
 .sf2e-stellar-rolls.light-screen {
   --light: 111 245 228;
 
   position: fixed;
   inset: 0;
-  z-index: 9000; /* over every window, under Foundry's notifications */
+  z-index: var(--z-index-window); /* over what screen-cover.js sends behind it, under a window opened later */
   background: radial-gradient(closest-side, rgb(4 22 26 / 0.8), rgb(3 6 10 / 0.95));
   color: rgb(var(--light));
   font-family: "Chakra Petch", var(--font-heading);

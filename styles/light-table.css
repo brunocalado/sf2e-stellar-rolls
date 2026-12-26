@@ -14,7 +14,7 @@ body:has(> .sf2e-stellar-rolls.light-table) :is(.roll-modifiers-dialog, .roll-re
 
   position: fixed;
   inset: 0;
-  z-index: 8900; /* over every window, under the light screen */
+  z-index: var(--z-index-window); /* as the light screen, which comes later in the page */
   outline: none;
   color: #fff;
   font-family: "Chakra Petch", var(--font-heading);

@@ -10,6 +10,7 @@ import { CheckWindow } from "./check-window.js";
 import { MODULE_ID, TOOLKIT_ID } from "./constants.js";
 import { element, reducedMotion } from "./helpers.js";
 import { actionLabel, canRoll, closeRequest, requestOf, rollRequest, rowsOf, statisticLabel } from "./request.js";
+import { cover, uncover } from "./screen-cover.js";
 import { copyPlayerView, defaultTableImage, portraitOf } from "./table-pictures.js";
 
 const FONTS = ["500 20px 'Chakra Petch'", "700 20px 'Chakra Petch'"];
@@ -122,12 +123,7 @@ export class LightTable {
     labels.setAttribute("aria-live", "polite");
     this.#stage.append(element("h2", "", title), this.#drawTags(), labels, this.#drawControls());
     this.#root.append(surface, this.#stage);
-    this.#root.addEventListener("keydown", event => {
-      if (event.key !== "Escape") return;
-      event.stopPropagation();
-      this.#leave();
-    });
-    document.body.append(this.#root);
+    cover(this.#root, () => this.#leave());
     window.addEventListener("resize", this.#fit);
     this.#fit();
     this.#draw(true);
@@ -175,7 +171,7 @@ export class LightTable {
     clearTimeout(this.#timer);
     window.removeEventListener("resize", this.#fit);
     this.#scene.destroy();
-    this.#root.remove();
+    uncover(this.#root);
   }
 
   /* ---------------------------------------- */
