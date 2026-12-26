@@ -1,0 +1,49 @@
+<div class="request">
+  <fieldset>
+    <legend class="sf-label">{{localize "SF2E_STELLAR_ROLLS.Request.Check"}}</legend>
+    <div class="checks defences">
+      {{#each defences}}
+      <label class="sf-choice"><input type="radio" name="statistic" value="{{value}}">{{label}}</label>
+      {{/each}}
+    </div>
+    <div class="checks">
+      {{#each skills}}
+      <label class="sf-choice"><input type="radio" name="statistic" value="{{value}}">{{label}}</label>
+      {{/each}}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="sf-label">{{localize "SF2E_STELLAR_ROLLS.Request.Who"}}</legend>
+    {{#if characters.length}}
+    <div class="characters">
+      {{#each characters}}
+      <label class="sf-choice"><input type="checkbox" name="actors" value="{{id}}"><img src="{{img}}" alt="">{{name}}</label>
+      {{/each}}
+      <button type="button" class="sf-btn is-quiet" data-action="all">{{localize "SF2E_STELLAR_ROLLS.Request.All"}}</button>
+    </div>
+    {{else}}
+    <p class="sf-hint">{{localize "SF2E_STELLAR_ROLLS.Request.NoCharacters"}}</p>
+    {{/if}}
+  </fieldset>
+
+  <div class="options">
+    <label class="sf-field"><span class="sf-label">{{localize "SF2E_STELLAR_ROLLS.Request.DC"}}</span>
+      <input class="sf-input" type="number" name="dc" min="0" step="1"></label>
+    <label class="sf-check-row"><input class="sf-check" type="checkbox" name="showDC">{{localize "SF2E_STELLAR_ROLLS.Request.ShowDC"}}</label>
+    <label class="sf-check-row"><input class="sf-check" type="checkbox" name="secret">{{localize "SF2E_STELLAR_ROLLS.Request.Secret"}}</label>
+  </div>
+
+  <details>
+    <summary>{{localize "SF2E_STELLAR_ROLLS.Request.Action"}}</summary>
+    <label class="sf-select"><select name="action" aria-label="{{localize "SF2E_STELLAR_ROLLS.Request.Action"}}">
+      <option value="">{{localize "SF2E_STELLAR_ROLLS.Request.NoAction"}}</option>
+      {{#each actions}}<option value="{{value}}">{{label}}</option>{{/each}}
+    </select><i class="fa-solid fa-chevron-down" inert></i></label>
+    <p class="sf-hint">{{localize "SF2E_STELLAR_ROLLS.Request.ActionHint"}}</p>
+  </details>
+
+  <footer class="sf-foot">
+    <button type="submit" class="sf-btn is-primary">{{localize "SF2E_STELLAR_ROLLS.Request.Submit"}}</button>
+  </footer>
+</div>

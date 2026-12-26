@@ -1,0 +1,32 @@
+{
+  "SF2E_STELLAR_ROLLS": {
+    "Card": {
+      "Action": "Action",
+      "Check": "Check",
+      "DC": "DC",
+      "Open": "Open",
+      "SecretCheck": "Secret check"
+    },
+    "Check": {
+      "Away": "Player away",
+      "End": "End check",
+      "Roll": "Roll",
+      "RollFor": "Roll for this character",
+      "Rolled": "Rolled in secret"
+    },
+    "Request": {
+      "Action": "Action (optional)",
+      "ActionHint": "Lets the system apply effects that only work with this action. Players can switch bonuses on by themselves either way.",
+      "All": "All",
+      "Check": "Check",
+      "DC": "DC",
+      "NoAction": "No action",
+      "NoCharacters": "No player has a character in this world yet.",
+      "Secret": "Secret",
+      "ShowDC": "Show DC to players",
+      "Submit": "Ask for the check",
+      "Title": "Ask for a check",
+      "Who": "Who rolls"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<div class="check">
+  {{#if (or dc secret action)}}
+  <div class="tags">
+    {{#if (ne dc null)}}<span class="sf-tag">{{localize "SF2E_STELLAR_ROLLS.Card.DC"}} {{dc}}</span>{{/if}}
+    {{#if action}}<span class="sf-tag">{{action}}</span>{{/if}}
+    {{#if secret}}<span class="sf-tag">{{localize "SF2E_STELLAR_ROLLS.Request.Secret"}}</span>{{/if}}
+  </div>
+  {{/if}}
+  <ul class="rows">
+    {{#each rows}}
+    <li>
+      <img src="{{img}}" alt="">
+      <span class="name">{{name}}</span>
+      {{#if hidden}}
+      <span class="sf-state is-sunk"><i class="fa-solid fa-eye-slash" inert></i>{{localize "SF2E_STELLAR_ROLLS.Check.Rolled"}}</span>
+      {{else if (and canRoll mine)}}
+      <button type="button" class="sf-btn is-primary" data-action="roll" data-actor-id="{{id}}"><i class="fa-solid fa-dice-d20" inert></i>{{localize "SF2E_STELLAR_ROLLS.Check.Roll"}}</button>
+      {{else if waiting}}
+      <span class="sf-state is-dashed"><i class="fa-solid fa-hourglass-half" inert></i>{{waiting}}</span>
+      {{#if canRoll}}
+      <button type="button" class="sf-btn is-quiet is-icon" data-action="roll" data-actor-id="{{id}}" data-tooltip="SF2E_STELLAR_ROLLS.Check.RollFor" aria-label="{{localize "SF2E_STELLAR_ROLLS.Check.RollFor"}}"><i class="fa-solid fa-dice-d20" inert></i></button>
+      {{/if}}
+      {{else}}
+      {{#if outcome}}<span class="sf-state {{outcome.classes}}"><i class="{{outcome.icon}}" inert></i>{{localize outcome.label}}</span>{{/if}}
+      <b class="total">{{total}}</b>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{#if canEnd}}
+  <footer class="sf-foot">
+    <button type="button" class="sf-btn" data-action="end">{{localize "SF2E_STELLAR_ROLLS.Check.End"}}</button>
+  </footer>
+  {{/if}}
+</div>
