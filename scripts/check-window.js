@@ -6,17 +6,10 @@
  * it under the terms of the GNU General Public License version 3.
  */
 
-import { MODULE_ID, SYSTEM_ID, TOOLKIT_ID } from "./constants.js";
-import { actionLabel, answerOf, canRoll, closeRequest, playerOf, requestOf, rollRequest, statisticLabel } from "./request.js";
+import { MODULE_ID, TOOLKIT_ID } from "./constants.js";
+import { actionLabel, closeRequest, requestOf, rollRequest, rowsOf, statisticLabel } from "./request.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-
-const OUTCOMES = {
-  criticalSuccess: { classes: "is-good is-filled", icon: "fa-solid fa-angles-up", label: "PF2E.Check.Result.Degree.Check.criticalSuccess" },
-  success: { classes: "is-good", icon: "fa-solid fa-check", label: "PF2E.Check.Result.Degree.Check.success" },
-  failure: { classes: "is-bad", icon: "fa-solid fa-xmark", label: "PF2E.Check.Result.Degree.Check.failure" },
-  criticalFailure: { classes: "is-bad is-filled", icon: "fa-solid fa-angles-down", label: "PF2E.Check.Result.Degree.Check.criticalFailure" }
-};
 
 /** What everyone sees while the check is being rolled: who was asked, and what each one got. */
 export class CheckWindow extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -44,6 +37,11 @@ export class CheckWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     if (this.#instance?.request === request && this.#instance.rendered) this.#instance.render();
   }
 
+  /** For when the light table takes over. */
+  static hide() {
+    this.#instance?.close();
+  }
+
   static dismiss(request) {
     if (this.#instance?.request === request) this.#instance.close();
   }
@@ -53,27 +51,14 @@ export class CheckWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   async _prepareContext() {
-    const { dc, showDC, secret, action, actors, closed } = requestOf(this.request);
+    const { dc, showDC, secret, action, closed } = requestOf(this.request);
     return {
       dc: dc !== null && (showDC || game.user.isGM) ? dc : null,
       secret,
       action: action ? actionLabel(action) : null,
       canEnd: game.user.isGM && !closed,
-      rows: actors.map(id => game.actors.get(id)).filter(Boolean).map(actor => this.#row(actor))
+      rows: rowsOf(this.request)
     };
-  }
-
-  #row(actor) {
-    const answer = answerOf(this.request, actor.id);
-    const row = { id: actor.id, name: actor.name, img: actor.img, canRoll: canRoll(this.request, actor) };
-    if (!answer) {
-      const player = playerOf(actor);
-      return { ...row, mine: player?.isSelf, waiting: player?.name ?? game.i18n.localize("SF2E_STELLAR_ROLLS.Check.Away") };
-    }
-    // A blind roll reaches the player's client with its numbers; Foundry only hides them on the card.
-    if (!answer.isContentVisible) return { ...row, hidden: true };
-    const seesOutcome = game.user.isGM || game.pf2e.settings.metagame.results;
-    return { ...row, total: answer.rolls[0]?.total, outcome: seesOutcome ? OUTCOMES[answer.flags[SYSTEM_ID].context.outcome] : null };
   }
 
   static #onRoll(event, target) {

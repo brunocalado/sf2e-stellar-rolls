@@ -1,0 +1,70 @@
+/*!
+ * SF2e Stellar Rolls
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/* What still needs its own window while the table covers everything: the system's dialog, and Foundry's for dice typed by hand. */
+body:has(> .sf2e-stellar-rolls.light-table) :is(.roll-modifiers-dialog, .roll-resolver) { z-index: 9100 !important; }
+
+.sf2e-stellar-rolls.light-table {
+  --light: 111 245 228;
+
+  position: fixed;
+  inset: 0;
+  z-index: 8900; /* over every window, under the light screen */
+  outline: none;
+  color: #fff;
+  font-family: "Chakra Petch", var(--font-heading);
+  font-size: 20px;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 0 3px #000, 0 1px 8px #000, 0 0 14px #000;
+
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage { position: absolute; top: 50%; left: 50%; width: 1600px; height: 900px; pointer-events: none; }
+
+  h2 { position: absolute; inset: 28px 0 auto; margin: 0; border: 0; color: #d8fff6; font: 700 54px/1.1 "Chakra Petch", var(--font-heading); animation: sf2e-stellar-rolls-light 0.5s 0.5s steps(6) both; }
+  .tags { display: block; position: absolute; inset: 90px 0 auto; margin: 0; font-size: 20px; animation: sf2e-stellar-rolls-light 0.5s 0.8s steps(6) both; }
+
+  button { all: unset; box-sizing: border-box; pointer-events: auto; cursor: var(--cursor-pointer); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .controls { position: absolute; top: 40px; right: 48px; display: flex; gap: 28px; }
+  .controls button { padding: 4px 0; border-bottom: 2px solid rgb(var(--light) / 0.75); color: rgb(var(--light)); }
+  .controls button:hover { color: #fff; }
+  &.preparing button { visibility: hidden; }
+
+  .who {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    justify-items: center;
+    width: 240px;
+    opacity: 0;
+    transform-origin: 50% 0;
+
+    strong { max-width: 100%; overflow: hidden; font-size: 22px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    small { font-size: 18px; }
+    .total { font-size: 60px; font-weight: 700; line-height: 1; }
+    .outcome { font-weight: 700; white-space: nowrap; }
+    [data-degree="3"] { color: #ffd977; }
+    [data-degree="2"] { color: #8df0bd; }
+    [data-degree="1"] { color: #b9c2d2; }
+    [data-degree="0"] { color: #ff8b90; }
+
+    button { margin-top: 8px; padding: 6px 18px; border: 2px solid rgb(var(--light) / 0.6); border-radius: var(--radius); font-size: 18px; white-space: nowrap; }
+    button.mine { background: rgb(var(--light) / 0.26); border-color: rgb(var(--light)); font-size: 22px; font-weight: 700; }
+    button:hover { background: rgb(var(--light) / 0.4); }
+  }
+
+  &.closing { pointer-events: none; }
+  &.closing .stage { opacity: 0; transition: opacity 0.25s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(h2, .tags) { animation: none; }
+  }
+}

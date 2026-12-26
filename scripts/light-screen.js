@@ -7,6 +7,7 @@
  */
 
 import { MODULE_ID, TOOLKIT_ID } from "./constants.js";
+import { element } from "./helpers.js";
 import { requestOf } from "./request.js";
 
 /** Everything the system itself puts in its dialog. The rest came from another module. */
@@ -21,14 +22,6 @@ const EXTRA_SIZES = [-4, -3, -2, -1, 1, 2, 3, 4];
 
 const localize = (key, data) => game.i18n.localize(`SF2E_STELLAR_ROLLS.LightScreen.${key}`, data);
 const signed = n => (n < 0 ? "\u2212" : "+") + Math.abs(n);
-
-function element(tag, className = "", ...children) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (tag === "button") el.type = "button";
-  el.append(...children);
-  return el;
-}
 
 /** @param {string} key  Names the button across redraws, so the keyboard focus can go back to it */
 function button(key, className, onClick, ...children) {
@@ -49,11 +42,15 @@ export class LightScreen {
 
   static #current = null;
 
-  /** Called on every render of the dialog: it redraws itself after each change. */
+  /**
+   * Called on every render of the dialog: it redraws itself after each change.
+   * @returns {LightScreen}
+   */
   static attach(dialog, request) {
     let screen = this.#screens.get(dialog);
     if (!screen) this.#screens.set(dialog, (screen = this.#current = new this(dialog, request)));
     screen.#bind();
+    return screen;
   }
 
   static detach(dialog) {
@@ -95,6 +92,16 @@ export class LightScreen {
     document.body.append(this.#root);
     window.addEventListener("resize", this.#fit);
     this.#fit();
+  }
+
+  get root() {
+    return this.#root;
+  }
+
+  /** In window pixels, or null once the system's window has taken over. */
+  get ringCentre() {
+    const box = this.#root.isConnected && this.#stage.querySelector(".ring").getBoundingClientRect();
+    return box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : null;
   }
 
   get #window() {

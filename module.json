@@ -18,7 +18,8 @@
   ],
   "styles": [
     "styles/stellar-rolls.css",
-    "styles/light-screen.css"
+    "styles/light-screen.css",
+    "styles/light-table.css"
   ],
   "languages": [
     {

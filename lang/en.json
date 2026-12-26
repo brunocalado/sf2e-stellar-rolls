@@ -43,6 +43,14 @@
       "Submit": "Ask for the check",
       "Title": "Ask for a check",
       "Who": "Who rolls"
+    },
+    "Settings": {
+      "TableImage": "Default table image",
+      "TableImageHint": "The picture the table is made from when a player has no scene open."
+    },
+    "Table": {
+      "Leave": "Leave the table",
+      "Twice": "Kept {kept}, dropped {dropped}"
     }
   }
 }

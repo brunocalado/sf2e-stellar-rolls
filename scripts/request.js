@@ -21,6 +21,16 @@ import { MODULE_ID, REQUEST_FLAG, SYSTEM_ID, TOOLKIT_ID } from "./constants.js";
  * @property {boolean} closed
  */
 
+const OUTCOMES = {
+  criticalSuccess: { classes: "is-good is-filled", icon: "fa-solid fa-angles-up", label: "PF2E.Check.Result.Degree.Check.criticalSuccess" },
+  success: { classes: "is-good", icon: "fa-solid fa-check", label: "PF2E.Check.Result.Degree.Check.success" },
+  failure: { classes: "is-bad", icon: "fa-solid fa-xmark", label: "PF2E.Check.Result.Degree.Check.failure" },
+  criticalFailure: { classes: "is-bad is-filled", icon: "fa-solid fa-angles-down", label: "PF2E.Check.Result.Degree.Check.criticalFailure" }
+};
+
+/** From worst to best, as the light table counts them. */
+const DEGREES = ["criticalFailure", "failure", "success", "criticalSuccess"];
+
 /** Set right before `roll` and cleared after: a second click must not make a second roll. */
 const rolling = new Set();
 
@@ -104,6 +114,35 @@ export function playerOf(actor) {
 /** A GM can roll for anyone, which covers a player who is away. */
 export function canRoll(request, actor) {
   return !requestOf(request)?.closed && !answerOf(request, actor.id) && (game.user.isGM || playerOf(actor)?.isSelf);
+}
+
+/**
+ * What this user may know about each character of a request. Both views draw from it, so what a
+ * player must not see is left out here and nowhere else.
+ */
+export function rowsOf(request) {
+  return requestOf(request).actors.map(id => game.actors.get(id)).filter(Boolean).map(actor => {
+    const answer = answerOf(request, actor.id);
+    const row = { id: actor.id, name: actor.name, img: actor.img, canRoll: canRoll(request, actor), answer, face: null, degree: null };
+    if (!answer) {
+      const player = playerOf(actor);
+      return { ...row, mine: player?.isSelf, waiting: player?.name ?? game.i18n.localize("SF2E_STELLAR_ROLLS.Check.Away") };
+    }
+    // A blind roll reaches the player's client with its numbers; Foundry only hides them on the card.
+    if (!answer.isContentVisible) return { ...row, hidden: true };
+    const roll = answer.rolls[0];
+    // There is no die when something replaced it, such as Assurance.
+    const results = roll?.dice[0]?.results ?? [];
+    row.face = results.find(r => r.active)?.result ?? null;
+    row.dropped = results.find(r => !r.active)?.result ?? null;
+    row.total = roll?.total;
+    const outcome = answer.flags[SYSTEM_ID].context.outcome;
+    if (outcome && (game.user.isGM || game.pf2e.settings.metagame.results)) {
+      row.outcome = OUTCOMES[outcome];
+      row.degree = DEGREES.indexOf(outcome);
+    }
+    return row;
+  });
 }
 
 export async function rollRequest(request, actor) {
