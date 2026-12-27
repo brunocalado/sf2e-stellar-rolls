@@ -2,7 +2,8 @@
 plans/
 mockups/
 artifacts/
-.claude/settings.local.json
+.claude/
+CLAUDE.md
 .claudeignore
 .vscode/
 
