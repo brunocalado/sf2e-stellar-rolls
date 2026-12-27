@@ -1,4 +1,4 @@
-# Unreleased
+# 0.0.1
 
 - [Added] The GM asks one or more players for a check, and everyone sees who rolled and what they got. A button in the token controls opens the window, and so does the macro `Stellar.request()`.
 - [Added] Players adjust the check on a screen of light, in place of the system's window: bonuses that depend on the situation, extra bonuses and penalties, and rolling twice.
